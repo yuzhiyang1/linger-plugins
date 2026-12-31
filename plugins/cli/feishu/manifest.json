@@ -2,8 +2,17 @@
   "id": "feishu",
   "name": "Feishu",
   "manifest_version": 1,
-  "plugin_version": "1.0.0",
+  "plugin_version": "1.1.0",
   "description": "Read, search, send and reply to Feishu messages as your authorized user through the official lark-cli.",
-  "requirements": ["lark-cli", "node"],
-  "docs_url": "https://github.com/larksuite/cli"
+  "requirements": [
+    "lark-cli",
+    "node"
+  ],
+  "docs_url": "https://github.com/larksuite/cli",
+  "authorization": {
+    "origins": [
+      "https://accounts.feishu.cn",
+      "https://open.feishu.cn"
+    ]
+  }
 }

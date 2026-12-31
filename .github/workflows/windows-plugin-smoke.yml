@@ -4,12 +4,18 @@ on:
     paths:
       - 'plugins/mcp/email/**'
       - 'plugins/cli/obsidian/**'
+      - 'plugins/cli/feishu/**'
+      - 'tests/feishu-user.test.mjs'
+      - 'tests/feishu-auth.test.mjs'
       - 'tests/email-mcp-smoke.test.mjs'
       - '.github/workflows/windows-plugin-smoke.yml'
   pull_request:
     paths:
       - 'plugins/mcp/email/**'
       - 'plugins/cli/obsidian/**'
+      - 'plugins/cli/feishu/**'
+      - 'tests/feishu-user.test.mjs'
+      - 'tests/feishu-auth.test.mjs'
       - 'tests/email-mcp-smoke.test.mjs'
       - '.github/workflows/windows-plugin-smoke.yml'
   workflow_dispatch:
@@ -26,4 +32,5 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - run: node --test tests/email-mcp-smoke.test.mjs
+      - run: node --test tests/email-mcp-smoke.test.mjs tests/feishu-user.test.mjs tests/feishu-auth.test.mjs
+
