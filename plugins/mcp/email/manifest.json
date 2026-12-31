@@ -1,0 +1,81 @@
+{
+  "id": "email",
+  "name": "Email (IMAP / SMTP)",
+  "manifest_version": 1,
+  "plugin_version": "1.0.0",
+  "description": "Search, read and optionally send email across multiple accounts, using local IMAP/SMTP with encrypted host configuration.",
+  "requirements": [
+    "node"
+  ],
+  "connectors": [
+    {
+      "id": "mail",
+      "name": "Email",
+      "transport": "stdio",
+      "command": "email-mcp"
+    }
+  ],
+  "allowed_env": [
+    {
+      "key": "EMAIL_QQ_ADDRESS",
+      "label": "QQ 邮箱 地址",
+      "placeholder": "name@example.com",
+      "required": false
+    },
+    {
+      "key": "EMAIL_QQ_PASSWORD",
+      "label": "QQ 邮箱 授权码",
+      "secret": true,
+      "required": false
+    },
+    {
+      "key": "EMAIL_NETEASE163_ADDRESS",
+      "label": "163 邮箱 地址",
+      "placeholder": "name@example.com",
+      "required": false
+    },
+    {
+      "key": "EMAIL_NETEASE163_PASSWORD",
+      "label": "163 邮箱 授权码",
+      "secret": true,
+      "required": false
+    },
+    {
+      "key": "EMAIL_NETEASE126_ADDRESS",
+      "label": "126 邮箱 地址",
+      "placeholder": "name@example.com",
+      "required": false
+    },
+    {
+      "key": "EMAIL_NETEASE126_PASSWORD",
+      "label": "126 邮箱 授权码",
+      "secret": true,
+      "required": false
+    },
+    {
+      "key": "EMAIL_EXMAIL_ADDRESS",
+      "label": "腾讯企业邮箱 地址",
+      "placeholder": "name@example.com",
+      "required": false
+    },
+    {
+      "key": "EMAIL_EXMAIL_PASSWORD",
+      "label": "腾讯企业邮箱 授权码",
+      "secret": true,
+      "required": false
+    },
+    {
+      "key": "EMAIL_ACCOUNTS_JSON",
+      "label": "其他或多个账号 (JSON)",
+      "secret": true,
+      "placeholder": "[{\"type\":\"qq\",\"email\":\"name@qq.com\",\"password\":\"...\"}]",
+      "required": false
+    },
+    {
+      "key": "EMAIL_ENABLE_SEND",
+      "label": "允许 SMTP 发送 (true；默认关闭)",
+      "placeholder": "false",
+      "required": false
+    }
+  ]
+}

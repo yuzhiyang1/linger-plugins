@@ -17,6 +17,7 @@
 | [MiMoCode](plugins/agent-runtime/mimocode/) | 使用你的小米 MiMo 账号或 API 密钥，将 MiMoCode 作为 Agent 运行时 |
 | [Obsidian](plugins/cli/obsidian/) | 通过官方 Obsidian CLI 搜索、读取、创建和管理本地 Obsidian 笔记库 |
 | [飞书](plugins/cli/feishu/) | 使用飞书官方 CLI 以授权用户身份读取、搜索、发送及回复消息（不绑定机器人） |
+| [Email 邮箱](plugins/mcp/email/) | 本地 IMAP 聚合多个邮箱账号，可搜索、读取邮件并经确认后发送和回复 |
 | [Telegram](plugins/channel/telegram/) | 通过你自己的 Telegram 机器人和 Linger 聊天，粘贴机器人令牌并扫码一次即可 |
 | [WhatsApp](plugins/channel/whatsapp/) | 让 Linger 拥有单独的 WhatsApp 号码，扫码关联后用你自己的账号和它聊天 |
 

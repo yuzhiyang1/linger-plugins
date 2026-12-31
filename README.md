@@ -19,6 +19,7 @@ Fork this one to run your own. GitHub Actions builds everything using the reposi
 | [MiMoCode](plugins/agent-runtime/mimocode/) | Runs Xiaomi MiMoCode as an Agent runtime with your MiMo account or API key. |
 | [Obsidian](plugins/cli/obsidian/) | Searches, reads, creates and manages notes in your Obsidian vaults through the official Obsidian CLI. |
 | [Feishu](plugins/cli/feishu/) | Read, search, send and reply to Feishu messages through the official CLI using your authorized user identity. |
+| [Email (IMAP / SMTP)](plugins/mcp/email/) | Search and read multiple email accounts through local IMAP; optionally send after owner approval. |
 | [Telegram](plugins/channel/telegram/) | Connects Linger to your own Telegram bot. Paste the bot's token, scan one QR code and chat. |
 | [WhatsApp](plugins/channel/whatsapp/) | Gives Linger its own WhatsApp number. Link it with a QR code and chat from your own account. |
 
