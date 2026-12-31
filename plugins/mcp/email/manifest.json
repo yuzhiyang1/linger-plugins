@@ -20,7 +20,8 @@
       "key": "EMAIL_QQ_ADDRESS",
       "label": "QQ 邮箱 地址",
       "placeholder": "name@example.com",
-      "required": false
+      "required": false,
+      "secret": false
     },
     {
       "key": "EMAIL_QQ_PASSWORD",
@@ -32,7 +33,8 @@
       "key": "EMAIL_NETEASE163_ADDRESS",
       "label": "163 邮箱 地址",
       "placeholder": "name@example.com",
-      "required": false
+      "required": false,
+      "secret": false
     },
     {
       "key": "EMAIL_NETEASE163_PASSWORD",
@@ -44,7 +46,8 @@
       "key": "EMAIL_NETEASE126_ADDRESS",
       "label": "126 邮箱 地址",
       "placeholder": "name@example.com",
-      "required": false
+      "required": false,
+      "secret": false
     },
     {
       "key": "EMAIL_NETEASE126_PASSWORD",
@@ -56,7 +59,8 @@
       "key": "EMAIL_EXMAIL_ADDRESS",
       "label": "腾讯企业邮箱 地址",
       "placeholder": "name@example.com",
-      "required": false
+      "required": false,
+      "secret": false
     },
     {
       "key": "EMAIL_EXMAIL_PASSWORD",
@@ -75,7 +79,8 @@
       "key": "EMAIL_ENABLE_SEND",
       "label": "允许 SMTP 发送 (true；默认关闭)",
       "placeholder": "false",
-      "required": false
+      "required": false,
+      "secret": false
     }
   ]
 }
