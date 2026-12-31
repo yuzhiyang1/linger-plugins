@@ -1,5 +1,5 @@
 {
-  "name": "Linger Plugins",
-  "description": "Agent runtimes, connectors, skills and channels for Linger.",
+  "name": "Yang's Linger Plugin Lab",
+  "description": "Personal experimental Linger plugins; upstream packages are inherited from the official marketplace.",
   "withdrawn": []
 }
