@@ -4,13 +4,13 @@ Linger CLI + Skill plugin for personal enterprise Feishu accounts. Reuses offici
 
 ## 安装和测试
 
-1. 在 Linger Computer 所在机器上按 [官方 CLI 指南](https://github.com/larksuite/cli)安装并初始化已批准的飞书企业应用配置。仅首次需要本地配置；详情：[setup](skills/feishu-user/references/setup.md)。
-2. 在 Linger Desktop 的 Settings → Plugins 更新/安装 Marketplace Release 中的 feishu-1.1.0.zip，启用插件及 feishu-user skill，并连接 Computer。
-3. 在 Agent 私聊中说「连接飞书」，同意只读权限，点击飞书官方授权链接，在浏览器完成授权，然后回到 Linger 说「已授权」。Agent 使用 CLI 验证 user 身份和权限。授权链接通过 Linger CLI 插件的 authorization.origins 协议呈现，不是 Settings 内的原生 Connect 按钮。
-4. 尝试「列出我最近的飞书会话」「搜索和张三相关的上线消息」；发送需额外授权并明确确认接收者、正文、身份和预览，不应静默发送。
-5. 单元测试：从仓库根目录执行 `node --test tests/feishu-user.test.mjs tests/feishu-auth.test.mjs`。
+1. 在 Linger Desktop 安装/更新 **Feishu 1.2.0**，启用插件，连接 Computer。
+2. 在 Agent 私聊提出飞书消息读取任务或「连接飞书」。首次使用会自动检测依赖；已有官方 CLI 就复用；没有则在确认后安装固定版本官方 npm 包（Node.js/npm 为前提）。
+3. 如没有飞书企业应用配置，Agent 会在确认后启动官方应用注册，并尝试直接打开飞书页面；已有配置直接复用。回到私聊确认页面操作后，Agent 检查 User 授权，必要时再次打开官方 OAuth 页面。有效的授权无需重做。
+4. 授权后回到会话说「已授权」，Agent 完成身份和所需权限验证、继续原任务。浏览器未自动打开时，使用聊天中精确的官方授权链接。发送另需确认权限、接收者和正文。
+5. 单元测试：`node --test tests/feishu-user.test.mjs tests/feishu-auth.test.mjs tests/feishu-setup.test.mjs`。
 
-仅支持 user 身份（显式 --as=user）；不会绑定机器人。CLI app 配置/企业管理员审批仍可能需要。只读授权与发送授权分离。飞书官方设备授权链接仅允许 accounts.feishu.cn 和 open.feishu.cn；临时 device code 不进入聊天，凭证保留在官方 CLI 的本地存储。适配器不是操作系统级安全沙箱，其他 Agent 工具仍可能直接调用 CLI；需审查 Agent 权限并限制不可信内容。当前无主动监听、后台轮询、提醒或 Linger 核心变更。真实账户/桌面端、Windows 和 macOS 运行仍需验收。
+仅支持 user 身份；不绑定机器人、不修改系统 PATH、不覆盖现有企业应用配置、不主动申请全部权限。自动安装使用官方 CLI 的校验安装器，存放在本地用户目录；Windows 直接调用原生 exe 而非 npm .cmd shim。官方 CLI 管理凭证，插件只保存短期注册状态。Linger 当前 CLI Skill 授权入口仍在私聊，不是 Settings 原生连接按钮。真实飞书账号、浏览器启动及长期运行的 Computer 环境仍需端到端验收。当前无主动监听或推送。
 
 ## Upstream
 

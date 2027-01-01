@@ -95,7 +95,17 @@ export function runAuth(argv, {
   }
 
   const mode = action === 'start-read' ? 'read' : 'send';
-  if (pending()) fail('Authorization is already pending. Complete or cancel it first.');
+  const previous = pending();
+  if (previous) {
+    if (previous.mode === mode && previous.url) {
+      const current = rawStatus();
+      safeStatus(current);
+      if (current.appId !== previous.appId) fail('Feishu app changed. Cancel and restart authorization.');
+      return {authorization_url:verificationUrl(previous.url), expires_in:Math.ceil((previous.expiresAt-now())/1000),
+        scopes:scopesFor(mode), identity:'user', resumed:true};
+    }
+    fail('Authorization is already pending. Complete or cancel it first.');
+  }
   const current = rawStatus();
   safeStatus(current); // ensures the CLI is configured for Feishu CN
   const scopes = scopesFor(mode);
@@ -106,7 +116,7 @@ export function runAuth(argv, {
       data.expires_in > 86400) fail('Invalid device authorization response.');
   mkdirSync(stateDir, { recursive: true, mode: 0o700 });
   writeFileSync(pendingPath, JSON.stringify({
-    mode, appId: current.appId, deviceCode: data.device_code, expiresAt: now() + data.expires_in * 1000
+    mode, url, appId: current.appId, deviceCode: data.device_code, expiresAt: now() + data.expires_in * 1000
   }), { flag: 'wx', mode: 0o600 });
   return { authorization_url: url, expires_in: data.expires_in, scopes, identity: 'user' };
 }

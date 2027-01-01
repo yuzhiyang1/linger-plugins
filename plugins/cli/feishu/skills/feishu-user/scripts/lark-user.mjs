@@ -1,7 +1,7 @@
 // User-only adapter for the official lark-cli. No raw CLI passthrough.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { cliCommand } from './lark-cli.mjs';
+export { cliCommand } from './lark-cli.mjs';
 import { pathToFileURL } from 'node:url';
 
 const usage = 'Actions: chats [cursor], find-chat QUERY [cursor], find-user QUERY, history CHAT_OR_USER_ID [cursor], search QUERY [cursor], get MESSAGE_IDS, preview-send CHAT_OR_USER_ID KEY TEXT, send CHAT_OR_USER_ID KEY TEXT, preview-reply MESSAGE_ID KEY TEXT, reply MESSAGE_ID KEY TEXT';
@@ -62,17 +62,6 @@ export function buildArgs(action, args) {
     default: fail(usage);
   }
   return [...cmd, '--as=user'];
-}
-export function cliCommand(platform = process.platform, env = process.env) {
-  // Native executable or official globally-installed npm binary on Windows.
-  // Never run cmd.exe or a .cmd shim with user input.
-  if (platform !== 'win32') return 'lark-cli';
-  for (const dir of (env.Path || env.PATH || '').split(';').filter(Boolean)) {
-    for (const candidate of [join(dir, 'lark-cli.exe'), join(dir, 'node_modules', '@larksuite', 'cli', 'bin', 'lark-cli.exe')]) {
-      if (existsSync(candidate)) return candidate;
-    }
-  }
-  fail('Official lark-cli.exe not found. Install the official CLI and add its native executable directory to PATH.');
 }
 export function run(argv, { spawn = spawnSync, command = cliCommand } = {}) {
   const [action, ...args] = argv;

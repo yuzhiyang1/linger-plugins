@@ -1,33 +1,11 @@
-# User identity setup
+# First-use setup and safety
 
-Adapted from the official [lark-shared skill](https://github.com/larksuite/cli/tree/main/skills/lark-shared) and [CLI guide](https://github.com/larksuite/cli/blob/main/README.zh.md).
+The Agent uses the bundled `lark-setup.mjs` workflow on the active Computer. The user does not need to type CLI commands. It checks for an existing native Feishu CLI and verifies user authorization. If no CLI is found, the user's explicit consent permits an isolated install of official `@larksuite/cli@1.0.101` using npm and the package's checksum-verifying installer; dependency lifecycle scripts are not executed. The native executable is reused for every subsequent command, including Windows, without modifying global PATH. Node.js and npm supplied by the official Node.js distribution are necessary if installing.
 
-First-time setup: the owner performs these commands on Linger's Computer, not in a public chat. Install the official npm package and configure an approved Feishu CN app once:
+If the CLI is configured with an approved Feishu CN app, reuse it. If no app is configured, the user explicitly approves creating a uniquely named enterprise app using the official `config init --new` flow; the local worker opens the verified Feishu registration page. It never uses --force-init or replaces an existing profile intentionally. A registration may require corporate administrator approval. If blocked by company policy, stop. The official CLI may create an application with capabilities required by its registration protocol, but the plugin never binds or uses a messaging bot. Use only explicit user identity.
 
-```sh
-npx @larksuite/cli@latest install
-lark-cli --version
-lark-cli config init
-```
+The user then approves the minimal read scopes in Feishu; a verified existing grant is reused. For optional sends request the two extra send scopes separately. When the browser does not open on this Computer, the private chat presents the exact Feishu HTTPS fallback link. After approval, the user returns to the chat to confirm. The Agent completes and verifies the user authorization before continuing. App configuration and user OAuth may involve two different official browser steps.
 
-Choose the Feishu CN enterprise account and an approved app configuration; the app administrator may need to enable corresponding user scopes and publish the app. Do not create/bind a messaging bot. Use the existing configuration if authorized. Verify the owner user in the status output in the terminal, not the bot state. Exact scope availability varies by tenant and CLI version. If a scope is unavailable, authorize the smallest reported missing user scope, only after owner consent. Do not authorize all domains.
+The official CLI owns local credentials. The plugin keeps transient device registration state under the OS user profile; it does not emit credentials or raw CLI auth output. No automatic broad permissions, app secret requests, bot, force init, or security-setting changes. Do not enable unrestricted globally installed Skills. Uninstalling the plugin does not revoke CLI auth or delete the isolated CLI installation; the owner can revoke access in Feishu or use the official CLI logout locally. On a headless or interrupted Computer, the Agent should report failure and offer a retry rather than claim setup succeeded.
 
-After configuration, say **连接飞书** in a private Linger chat with the Feishu skill enabled and the Computer active. Approve the read scopes, click the Feishu authorization link, and return to say **已授权**. The skill uses official device-flow commands with separate start and completion; it stores only a temporary pending device code locally, never in the chat. The official CLI maintains credentials. The app ID/profile must remain unchanged during authorization. A new app (if needed and approved by the owner) can be configured from the terminal with `lark-cli config init --new`, which provides its own official setup link and waits for completion; this is separate from user OAuth.
-
-For terminal-only fallback (including CLI versions that do not support split device flow):
-```sh
-lark-cli auth login --scope "im:chat:read im:message:readonly search:message"
-lark-cli auth status --json --verify
-```
-
-For optional writes, separately request the additional scope consent in Linger; the terminal-only fallback requests both read and write scopes, so a reauthorization does not deliberately omit read access:
-```sh
-lark-cli auth login --scope "im:chat:read im:message:readonly search:message im:message.send_as_user im:message"
-```
-
-For colleague lookup, grant only the user scope actually reported missing by the official CLI. Never request bot scopes. CLI versions may differ; use official `--help` and its authorization flow. The CLI manages its own local credentials. The plugin does not store or send access or refresh tokens; temporary pending device state is held under the local OS user profile (and discarded on completion, cancellation or when expiry is detected). It does not change security settings or install dependencies without consent.
-If the official installer installs global skills too, don't enable their unrestricted Feishu commands in Linger for this user-only workflow.
-
-On Windows the adapter uses the official native lark-cli.exe on PATH or the native binary inside the global npm package on PATH (never a .cmd shim). Restart the Computer Agent after installing so it receives the updated PATH.
-
-Uninstalling this plugin does not revoke CLI auth. To remove local user credentials, the owner can run `lark-cli auth logout` (may affect other clients using that same CLI config), and revoke the application authorization in Feishu if desired.
+Official references: https://github.com/larksuite/cli and https://github.com/larksuite/cli/tree/main/skills/lark-shared

@@ -7,6 +7,7 @@ on:
       - 'plugins/cli/feishu/**'
       - 'tests/feishu-user.test.mjs'
       - 'tests/feishu-auth.test.mjs'
+      - 'tests/feishu-setup.test.mjs'
       - 'tests/email-mcp-smoke.test.mjs'
       - '.github/workflows/windows-plugin-smoke.yml'
   pull_request:
@@ -16,6 +17,7 @@ on:
       - 'plugins/cli/feishu/**'
       - 'tests/feishu-user.test.mjs'
       - 'tests/feishu-auth.test.mjs'
+      - 'tests/feishu-setup.test.mjs'
       - 'tests/email-mcp-smoke.test.mjs'
       - '.github/workflows/windows-plugin-smoke.yml'
   workflow_dispatch:
@@ -24,7 +26,7 @@ permissions:
 jobs:
   smoke:
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -32,5 +34,13 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - run: node --test tests/email-mcp-smoke.test.mjs tests/feishu-user.test.mjs tests/feishu-auth.test.mjs
-
+      - run: node --test tests/email-mcp-smoke.test.mjs tests/feishu-user.test.mjs tests/feishu-auth.test.mjs tests/feishu-setup.test.mjs
+      - name: Install official Feishu CLI on clean Windows runner
+        shell: pwsh
+        run: |
+          $out = node plugins/cli/feishu/skills/feishu-user/scripts/lark-setup.mjs install
+          if ($LASTEXITCODE -ne 0) { throw "Official CLI installation failed" }
+          $result = $out | ConvertFrom-Json
+          if ($result.state -ne 'app_required') { throw "Expected a new CLI awaiting app setup; got $($result.state)" }
+          $again = node plugins/cli/feishu/skills/feishu-user/scripts/lark-setup.mjs check
+          if (($again | ConvertFrom-Json).state -ne 'app_required') { throw "Installed CLI was not discovered" }
