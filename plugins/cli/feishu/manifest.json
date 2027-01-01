@@ -2,8 +2,8 @@
   "id": "feishu",
   "name": "Feishu",
   "manifest_version": 1,
-  "plugin_version": "1.2.0",
-  "description": "Automatically set up official lark-cli on first use; read, search and send Feishu messages as your authorized user.",
+  "plugin_version": "1.3.0",
+  "description": "Reuse an existing Feishu enterprise app, authorize user identity, and read, search or send messages via official lark-cli.",
   "requirements": [
     "node"
   ],
